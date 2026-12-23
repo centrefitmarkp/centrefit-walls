@@ -27,6 +27,7 @@ main>div:nth-child(2){position:sticky;top:14px;align-self:start;max-height:calc(
 .stat span{display:block;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .stat b{font-size:18px;font-weight:700;white-space:nowrap;letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;margin-bottom:14px;background:var(--bg2)}
+.segrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px} /* Clear sits with the model chooser (Mark, 23 Dec 2026) */
 .seg button{background:transparent;color:var(--muted);border:0;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
 .seg button.on{background:var(--grad);color:#04111a}
 .gridwrap{overflow:auto;border:1px solid var(--line);border-radius:var(--rm);background:var(--bg2);padding:12px;background-image:radial-gradient(#92a8cd14 1px,transparent 1px);background-size:14px 14px}
@@ -117,11 +118,11 @@ td input{padding:6px 8px;font-size:14px}
 <main><div>
 <div id="printhead"><h1>LED Video Wall Quotation</h1><p id="printmeta"></p></div>
 <div class="card"><h2>Wall designer</h2>
-<div class="seg" id="series"><button data-s="s40" class="on">S40 (GOB)</button><button data-s="aeris">Aeris (GOB)</button><button data-s="poster">LED Poster</button></div>
+<div class="segrow"><div class="seg" id="series"><button data-s="s40" class="on">S40 (GOB)</button><button data-s="aeris">Aeris (GOB)</button><button data-s="poster">LED Poster</button></div><button class="btn ghost noprint" onclick="clearGrid()" title="Clear the drawn wall">Clear</button></div>
 <div class="stats"><div class="stat pitchstat" id="pitchRow"><span>Pixel pitch</span><select id="pitch" title="Price and resolution follow the pitch; everything else is the same"></select></div><div class="stat"><span>Width</span><b id="stW">0 m</b></div><div class="stat"><span>Height</span><b id="stH">0 m</b></div><div class="stat"><span id="stNl">Cabinets</span><b id="stN">0</b></div><div class="stat"><span>Area</span><b id="stA">0 m²</b></div><div class="stat"><span>Resolution</span><b id="stR">0 × 0</b></div><div class="stat pitchstat" id="frtRow" style="display:none"><span>Freight</span><select id="frt" title="Sea is standard; air is faster and re-prices the freight lines"><option value="sea">Sea</option><option value="air">Air</option></select></div><div class="stat" id="daysRow" style="display:none"><span>Transit</span><b id="stDays">–</b></div></div>
 <div class="designer"><div class="gridwrap"><div id="grid"></div></div><div class="wallpic"><img id="wallpic" alt=""><div class="wcap" id="wallcap"></div></div></div>
 <p class="hint" id="hint">Drag to draw a rectangle (up to 10 m × 6 m); the numbers along the top and side are metres. Shift‑click a cell to add or remove it for L‑shapes and columns. Each cell is one 500 × 500 mm cabinet of four 250 × 250 mm modules, <span id="hintpx">256 × 256 pixels (P1.953)</span>.</p>
-<div class="actions noprint"><button class="btn ghost" onclick="clearGrid()">Clear</button></div></div>
+</div>
 <div class="card"><h2>What's included</h2><p class="note" style="margin:0">Your price from Centrefit covers the LED cabinets with their power supplies and receiving cards, spare modules, spare power supplies and receiving cards, the controller matched to the wall's pixel count, and sea freight into Centrefit's Brisbane warehouse (about <span id="inclDays">25–30</span> days door to door). Pick Air in the freight selector above for a faster delivery; the freight lines re-price and the transit time updates. It excludes GST, delivery to site, mounting structure and installation, which you add below. Prices are struck at the day's USD to AUD exchange rate shown in the header, so a saved quote re-prices at the current rate when you reopen it. Irregular cabinet shapes, outdoor walls and walls above 13 million pixels are quoted on request.</p></div>
 </div><div>
 <div class="card"><h2>Your inputs</h2>
